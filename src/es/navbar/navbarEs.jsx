@@ -48,9 +48,9 @@ const Navbar = () => {
             <div className='hidden sm:flex sm:ml-6 items-center justify-center'>
               <div className='flex space-x-4 text-customBlue'>
                 {/* Navigation Links */}
-                <NavLink to='/home-es' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Inicio</NavLink>
+                <NavLink to='' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Inicio</NavLink>
                 <NavLink to='/about' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Nosotros</NavLink>
-                <NavLink to='#Line-Business' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Líneas de Negocios</NavLink>
+                <NavLink to='/Line-Business' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Líneas de Negocios</NavLink>
                 <NavLink to='/trabaja-con-nosotros' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Trabaja con Nosotros</NavLink>
                 <NavLink to='/contacto' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Contacto</NavLink>
               </div>
