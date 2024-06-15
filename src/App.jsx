@@ -20,7 +20,7 @@ export default function App() {
             <Routes>
               <Route path='/' element={<HomeEs />} />
               {/*Rutas en español*/}
-              <Route path='/about' element={<About />} />
+              <Route path='/nosotros' element={<About />} />
               {/*Rutas en ingles*/}
               <Route path='/home-en' element={<HomeEn />} />
 

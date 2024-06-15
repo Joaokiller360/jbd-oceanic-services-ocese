@@ -49,7 +49,7 @@ const Navbar = () => {
               <div className='flex space-x-4 text-customBlue'>
                 {/* Navigation Links */}
                 <NavLink to='' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Inicio</NavLink>
-                <NavLink to='/about' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Nosotros</NavLink>
+                <NavLink to='/nosotros' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Nosotros</NavLink>
                 <NavLink to='/Line-Business' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Líneas de Negocios</NavLink>
                 <NavLink to='/trabaja-con-nosotros' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Trabaja con Nosotros</NavLink>
                 <NavLink to='/contacto' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Contacto</NavLink>
@@ -63,11 +63,11 @@ const Navbar = () => {
       {isOpen && (
         <div className='sm:hidden grid items-center text-customBlue'>
           <div className='px-2 pt-2 pb-3 space-y-1 text-center'>
-            <NavLink to='/home-es' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Inicio</NavLink>
-            <NavLink to='/home-es/about' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Nosotros</NavLink>
-            <NavLink to='/home-es/line-business' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Líneas de Negocios</NavLink>
-            <NavLink to='/home-es/trabaja-con-nosotros' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Trabaja con Nosotros</NavLink>
-            <NavLink to='/home-es/contacto' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Contacto</NavLink>
+            <NavLink to='/' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Inicio</NavLink>
+            <NavLink to='/nosotros' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Nosotros</NavLink>
+            <NavLink to='/line-business' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Líneas de Negocios</NavLink>
+            <NavLink to='/trabaja-con-nosotros' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Trabaja con Nosotros</NavLink>
+            <NavLink to='/contacto' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Contacto</NavLink>
           </div>
         </div>
       )}
