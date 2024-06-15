@@ -42,9 +42,9 @@ const Navbar = () => {
             </button>
           </div>
           <div className='flex-1 flex items-center justify-center sm:items-stretch'>
-            <div className='flex-shrink-0 sm:mr-10'>
+            <a href='/' className='flex-shrink-0 sm:mr-10'>
               <Logo additionalClasses="h-20 w-auto" /> {/* Reemplaza 'logo.png' con el path del logo */}
-            </div>
+            </a>
             <div className='hidden sm:flex sm:ml-6 items-center justify-center'>
               <div className='flex space-x-4 text-customBlue'>
                 {/* Navigation Links */}
