@@ -1,9 +1,6 @@
 //React Dom
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
-//Paginas Inicios'
-import Index from '.'
-
 //Pagina en Español
 import HomeEs from './es/home/home-es'
 import About from './es/pages/about/about'
@@ -12,6 +9,8 @@ import About from './es/pages/about/about'
 import HomeEn from './en/home/home-en'
 //import About from './en/about/about'
 
+import { Error404 } from './es/pages/error404/error404'
+
 export default function App() {
   return (
     <>
@@ -19,12 +18,13 @@ export default function App() {
         <BrowserRouter>
           <div>
             <Routes>
-              <Route path='/' element={<Index />} />
+              <Route path='/' element={<HomeEs />} />
               {/*Rutas en español*/}
-              <Route path='/home-es' element={<HomeEs />} />
-              <Route path='/home-es/about' element={<About />} />
+              <Route path='/about' element={<About />} />
               {/*Rutas en ingles*/}
               <Route path='/home-en' element={<HomeEn />} />
+
+              <Route path='*' element={<Error404 />} />
             </Routes>
           </div>
         </BrowserRouter>
