@@ -23,7 +23,7 @@ export function Error404() {
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M7 16l-4-4m0 0l4-4m-4 4h18' />
                 </svg>
               </span>
-              <span className='transition-all group-hover:me-4'>Nuestros Servicios</span>
+              <span className='transition-all group-hover:me-4'>Volver al Inicio</span>
             </a>
             <a href='' className='group relative inline-flex items-center overflow-hidden px-8 py-3 mr-3 text-base font-medium text-center hover:text-black hover:bg-white rounded-2xl transition-all animate-delay-100'>
               <span className='absolute -end-full transition-all group-hover:end-4'>
