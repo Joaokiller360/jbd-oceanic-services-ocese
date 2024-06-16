@@ -21,9 +21,12 @@ export default function App() {
               <Route path='/' element={<HomeEs />} />
               {/*Rutas en español*/}
               <Route path='/nosotros' element={<About />} />
+              <Route path='/trabaja-con-nosotros' element={<About />} />
+
               {/*Rutas en ingles*/}
               <Route path='/home-en' element={<HomeEn />} />
-
+              
+              {/*Error 404*/}
               <Route path='*' element={<Error404 />} />
             </Routes>
           </div>
