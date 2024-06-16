@@ -15,6 +15,7 @@ module.exports = {
       },
       backgroundImage: {
         'parallax': 'url("/parallax/parallax.jpg")',
+        'fondo': 'url("/media/fondo.jpg")',
       },
       defaultTheme: 'light',
       fontFamily: {

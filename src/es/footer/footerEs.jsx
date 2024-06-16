@@ -5,19 +5,19 @@ export default function Footer() {
     <>
       <section>
         <div className='relative z-50 bg-customBlue text-white'>
-          <div tabIndex='0' aria-label='footer' className='focus:outline-none border-t-4 border-b-4 border-customRed py-16'>
+          <div aria-label='footer' className='focus:outline-none border-t-4 border-b-4 border-customRed py-16'>
             <div className='mx-auto container px-4 xl:px-12 2xl:px-4'>
               <div className='lg:flex'>
                 <div className='w-full lg:w-1/2 mb-16 lg:mb-0 flex'>
                   <div className='w-full lg:w-1/2 px-6'>
                     <div className='items-center justify-center flex'>
-                      <a className='font-medium text-sm lg:text-sm leading-none hover:text-brand cursor-default text-center'>Indice</a>
+                      <a className='font-medium text-sm lg:text-sm leading-none hover:text-brand cursor-default text-center'>Mapa del Sitio</a>
                     </div>
                     <ul>
-                      <li className='mt-1'><a className='text-sm leading-none cursor-pointer hover:text-customRed hover:underline transition'>Inicio</a></li>
-                      <li className='mt-1'><a className='text-sm leading-none cursor-pointer hover:text-customRed hover:underline transition'>Pricing</a></li>
-                      <li className='mt-1'><a className='text-sm leading-none cursor-pointer hover:text-customRed hover:underline transition'>FAQ</a></li>
-                      <li className='mt-1'><a className='text-sm leading-none cursor-pointer hover:text-customRed hover:underline transition'>Documentation</a></li>
+                      <li className='mt-1'><a href='/' className='text-sm leading-none cursor-pointer hover:text-customRed hover:underline transition'>Inicio</a></li>
+                      <li className='mt-1'><a href='/nosotros' className='text-sm leading-none cursor-pointer hover:text-customRed hover:underline transition'>Nosotros</a></li>
+                      <li className='mt-1'><a href='/linea-de-negocios' className='text-sm leading-none cursor-pointer hover:text-customRed hover:underline transition'>Linea De Negocios</a></li>
+                      <li className='mt-1'><a href='/trabaja-con-nosotros' className='text-sm leading-none cursor-pointer hover:text-customRed hover:underline transition'>Trabaja Con Nosotros</a></li>
                     </ul>
                   </div>
                   <div className='w-full lg:w-1/2 px-6'>

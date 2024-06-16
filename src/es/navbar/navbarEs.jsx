@@ -50,7 +50,7 @@ const Navbar = () => {
                 {/* Navigation Links */}
                 <NavLink to='/' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Inicio</NavLink>
                 <NavLink to='/nosotros' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Nosotros</NavLink>
-                <NavLink to='/Line-Business' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Líneas de Negocios</NavLink>
+                <NavLink to='/linea-de-negocios' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Líneas de Negocios</NavLink>
                 <NavLink to='/trabaja-con-nosotros' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Trabaja con Nosotros</NavLink>
                 <NavLink to='/contacto' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Contacto</NavLink>
               </div>
@@ -65,7 +65,7 @@ const Navbar = () => {
           <div className='px-2 pt-2 pb-3 space-y-1 text-center'>
             <NavLink to='/' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Inicio</NavLink>
             <NavLink to='/nosotros' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Nosotros</NavLink>
-            <NavLink to='/line-business' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Líneas de Negocios</NavLink>
+            <NavLink to='/linea-de-negocios' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Líneas de Negocios</NavLink>
             <NavLink to='/trabaja-con-nosotros' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Trabaja con Nosotros</NavLink>
             <NavLink to='/contacto' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Contacto</NavLink>
           </div>
