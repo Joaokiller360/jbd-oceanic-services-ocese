@@ -3,7 +3,7 @@ export default function maritimeAgency() {
     <>
       <section className='relative grid text-center text-white'>
         <div className='absolute inset-0 w-full h-full overflow-hidden z-0'>
-          <img className='absolute top-1/2 left-1/2 w-auto min-w-full min-h-full max-w-none transform -translate-x-1/2 -translate-y-1/2' src='/fondo.jpg' alt='JB OCEANIC SERVICES S.A.' />
+          <img className='absolute top-1/2 left-1/2 w-auto min-w-full min-h-full max-w-none transform -translate-x-1/2 -translate-y-1/2' src='/media/fondo.jpg' alt='JB OCEANIC SERVICES S.A.' />
         </div>
         <div className='relative w-full h-auto overflow-hidden lg:gap-8 xl:gap-0 py-5 lg:px-0 px-10 text-center z-10'>
           <div className='items-center justify-center grid mr-auto place-self-center lg:col-span-7 animate-fade-right'>
