@@ -9,7 +9,7 @@ export default function OurPurpose() {
             <Logo />
           </a>
           <div className="text-white text-center mt-4 md:mt-8 px-4">
-            <p className="mb-4 md:mb-5 text-3xl md:text-5xl font-extrabold leading-tight md:leading-none xl:text-6xl">
+            <p className="mb-4 md:mb-5 text-3xl md:text-5xl font-bold leading-tight md:leading-none xl:text-6xl">
               Nuestro <span className="text-customRed">Propósito</span>
             </p>
             <p className="mb-4 md:mb-5 text-lg md:text-3xl">
