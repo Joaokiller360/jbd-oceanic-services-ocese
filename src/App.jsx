@@ -4,8 +4,12 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 //Pagina en Español
 import HomeEs from './es/home/home-es'
 import About from './es/pages/about/about'
+import Contact from './es/pages/contact/contact';
 
 import { Error404 } from './es/pages/error404/error404'
+
+//Pagina en construcion 
+import { Constructions } from './es/pages/contruction/construction';
 
 export default function App() {
   return (
@@ -15,9 +19,11 @@ export default function App() {
           <div>
             <Routes>
               <Route path='/' element={<HomeEs />} />
-              {/*Rutas en español*/}
+              {/*Rutas*/}
               <Route path='/nosotros' element={<About />} />
-              <Route path='/trabaja-con-nosotros' element={<About />} />
+              <Route path='/contacto' element={<Contact />} />
+              <Route path='/linea-de-negocios' element={<Constructions />} />
+              <Route path='/trabaja-con-nosotros' element={<Constructions />} />
               
               {/*Error 404*/}
               <Route path='*' element={<Error404 />} />
