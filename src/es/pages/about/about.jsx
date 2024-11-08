@@ -50,29 +50,39 @@ export default function About() {
       </section>
       <OurPurpose />
       <section className='py-20 md:px-16 px-2'>
-        <div className='xl:px-56 sm:px-24 px-6 flex justify-center'>
-          <h2 className='text-customBlue font-extrabold text-4xl pb-8'>Nosotros <span className='text-customRed'>Valores</span></h2>
+        <div className='lg:px-32 xl:px-56 sm:px-24 px-6 flex justify-center'>
+          <h2 className='text-customBlue font-extrabold text-4xl pb-8'>
+            Nosotros <span className='text-customRed'>Valores</span>
+          </h2>
         </div>
-        <div className='py-0 lg:py-10 xl:px-56 sm:px-24 px-8 gird items-center justify-center'>
-          <div className='xl:flex md:flex sm:gird items-center justify-center xl:columns-2 columns-1'>
+        <div className='py-0 lg:py-10 lg:px-32 xl:px-56 sm:px-24 px-8 grid items-center justify-center'>
+          <div className='xl:flex lg:flex md:flex sm:grid items-center justify-center xl:columns-2 columns-1'>
             <div className='md:pb-0 bg-fondo bg-cover rounded-2xl flex items-center justify-center h-auto bg-fixed bg-center border-2 border-black'>
-              <div className='xl:m-28 md:m-20 my-28'>
-                <span className='text-white font-bold text-2xl flex justify-center text-center'>SEGURIDAD</span>
+              <div className='xl:m-28 lg:m-24 md:m-20 my-28'>
+                <span className='text-white font-bold text-2xl flex justify-center text-center'>
+                  SEGURIDAD
+                </span>
               </div>
             </div>
             <div className='md:pb-0 bg-fondo bg-cover rounded-2xl flex items-center justify-center h-auto bg-fixed bg-center border-2 border-black md:ml-5 ml-0 md:mt-0 mt-5'>
-              <div className='xl:m-28 md:m-20 my-28'>
-                <span className='text-white font-bold text-2xl flex justify-center text-center'>PASIÓN</span>
+              <div className='xl:m-28 lg:m-24 md:m-20 my-28'>
+                <span className='text-white font-bold text-2xl flex justify-center text-center'>
+                  PASIÓN
+                </span>
               </div>
             </div>
             <div className='md:pb-0 bg-fondo bg-cover rounded-2xl flex items-center justify-center h-auto bg-fixed bg-center border-2 border-black md:ml-5 ml-0 md:mt-0 mt-5'>
-              <div className='xl:m-28 md:m-20 my-28'>
-                <span className='text-white font-bold text-2xl flex justify-center text-center'>EXCELENCIA</span>
+              <div className='xl:m-28 lg:m-24 md:m-20 my-28'>
+                <span className='text-white font-bold text-2xl flex justify-center text-center'>
+                  EXCELENCIA
+                </span>
               </div>
             </div>
             <div className='md:pb-0 bg-fondo bg-cover rounded-2xl flex items-center justify-center h-auto bg-fixed bg-center border-2 border-black md:ml-5 ml-0 md:mt-0 mt-5'>
-              <div className='xl:m-28 md:m-20 my-28'>
-                <span className='text-white font-bold text-2xl flex justify-center text-center'>INTEGRIDAD</span>
+              <div className='xl:m-28 lg:m-24 md:m-20 my-28'>
+                <span className='text-white font-bold text-2xl flex justify-center text-center'>
+                  INTEGRIDAD
+                </span>
               </div>
             </div>
           </div>

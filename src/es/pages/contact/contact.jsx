@@ -18,8 +18,8 @@ export default function Contact() {
     evento.preventDefault();
 
     try {
-      const serviceId = 'service_109152n'; // Reemplaza con tu ID de servicio correcto
-      const templateId = 'template_t0aqlbj'; // Reemplaza con tu ID de plantilla
+      const serviceId = 'service_h9xc5fi'; // Reemplaza con tu ID de servicio correcto
+      const templateId = 'template_1bmkoc5'; // Reemplaza con tu ID de plantilla
 
       await emailjs.sendForm(serviceId, templateId, form.current);
 
@@ -92,32 +92,41 @@ export default function Contact() {
             <h2 className='text-gray-900 text-lg mb-1 title-font font-bold'>Area De Contacto</h2>
             <p className='leading-relaxed mb-5 text-gray-600 text-justify'>Ofrecemos soluciones integrales que garantizan un mantenimiento óptimo y seguro de embarcaciones, respaldadas por nuestro profundo conocimiento de la industria marítima y las necesidades del comercio exterior.</p>
             <div className='relative mb-4'>
-              <label htmlFor='name' className='leading-7 text-sm text-gray-600 font-bold'>Nombres y Apellidos</label>
-              <input required type='text' id='name' name='name' className='w-full bg-white rounded border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out' />
+              <fieldset>
+                <label htmlFor='name' className='leading-7 text-sm text-gray-600 font-bold'>Nombres y Apellidos</label>
+                <input required placeholder='Ej: Joao A********' type='text' id='name' name='name' className='w-full bg-white rounded border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out' />
+              </fieldset>
             </div>
             <div className='relative mb-4'>
-              <label htmlFor='number' className='leading-7 text-sm text-gray-600 font-bold'>Celular</label>
-              <input
-                type='text'
-                id='number'
-                name='number'
-                inputMode='numeric'
-                pattern='[0-9]*'
-                maxLength='10'
-                required
-                className='w-full bg-white rounded border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out'
-                onInput={(e) => {
-                  e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 10);
-                }}
-              />
+              <fieldset>
+                <label htmlFor='number' className='leading-7 text-sm text-gray-600 font-bold'>Celular</label>
+                <input
+                  placeholder='Ej: 0987654321'
+                  type='text'
+                  id='number'
+                  name='number'
+                  inputMode='numeric'
+                  pattern='[0-9]*'
+                  maxLength='10'
+                  required
+                  className='w-full bg-white rounded border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out'
+                  onInput={(e) => {
+                    e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 10);
+                  }}
+                />
+              </fieldset>
             </div>
             <div className='relative mb-4'>
-              <label htmlFor='email' className='leading-7 text-sm text-gray-600 font-bold'>Correo</label>
-              <input required type='email' id='email' name='email' className='w-full bg-white rounded border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out' />
+              <fieldset>
+                <label htmlFor='email' className='leading-7 text-sm text-gray-600 font-bold'>Correo</label>
+                <input required placeholder='Ej: email@email.com' type='email' id='email' name='email' className='w-full bg-white rounded border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 text-base outline-none text-gray-700 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out' />
+              </fieldset>
             </div>
             <div className='relative mb-4'>
-              <label htmlFor='message' className='leading-7 text-sm text-gray-600 font-bold'>Message</label>
-              <textarea required id='message' name='message' className='w-full bg-white rounded border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 h-32 text-base outline-none text-gray-700 py-1 px-3 resize-none leading-6 transition-colors duration-200 ease-in-out'></textarea>
+              <fieldset>
+                <label htmlFor='message' className='leading-7 text-sm text-gray-600 font-bold'>Message</label>
+                <textarea required placeholder='Ej: Mensaje' id='message' name='message' className='w-full bg-white rounded border border-gray-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 h-32 text-base outline-none text-gray-700 py-1 px-3 resize-none leading-6 transition-colors duration-200 ease-in-out'></textarea>
+              </fieldset>
             </div>
             <div>
               {showMessage && <div className='text-center text-customBlue pb-3 font-bold'>{message}</div>} {/* Muestra el mensaje de éxito o error */}

@@ -5,6 +5,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import HomeEs from './es/home/home-es'
 import About from './es/pages/about/about'
 import Contact from './es/pages/contact/contact';
+import WorkWithUs from './es/pages/work-with-us/work-with-us';
 
 import { Error404 } from './es/pages/error404/error404'
 
@@ -23,7 +24,7 @@ export default function App() {
               <Route path='/nosotros' element={<About />} />
               <Route path='/contacto' element={<Contact />} />
               <Route path='/linea-de-negocios' element={<Constructions />} />
-              <Route path='/trabaja-con-nosotros' element={<Constructions />} />
+              <Route path='/trabaja-con-nosotros' element={<WorkWithUs />} />
               
               {/*Error 404*/}
               <Route path='*' element={<Error404 />} />

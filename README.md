@@ -1,6 +1,4 @@
-# Hola, Me llamo Joao ! 👋
-
-## 🚀 ¡Bienvenido a este proyecto para mi compañia!
+## 🚀 ¡Bienvenido a este proyecto para mi compañia! 👋
 Aquí encontrarás una muestra de mi trabajo y pasión por los servicios maritimos. Explora y descubra cómo te puedo ayudar rellenando el formulario en la pagina.
 
 ### Tecnologias Implementadas
