@@ -20,10 +20,13 @@ export default defineConfig({
     },
   },
   server: {
-    port: 2020, // 👈 aquí cambias el puerto
+    port: 2020,
+    host: true, // 👈 necesario para Docker
     strictPort: true,
     watch: {
-      ignored:[ '**/node_modules/**', '**/.next/**', '**/dist/**'  ]
+      usePolling: true, // 👈 necesario para Docker
+      interval: 1000,   // 👈 reduce carga de CPU
+      ignored: ['**/node_modules/**', '**/.next/**', '**/dist/**']
     }
   },
 })
