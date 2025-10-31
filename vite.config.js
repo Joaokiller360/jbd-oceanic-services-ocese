@@ -22,5 +22,8 @@ export default defineConfig({
   server: {
     port: 2020, // 👈 aquí cambias el puerto
     strictPort: true,
+    watch: {
+      ignored:[ '**/node_modules/**', '**/.next/**', '**/dist/**'  ]
+    }
   },
 })
