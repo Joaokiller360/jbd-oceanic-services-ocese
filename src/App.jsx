@@ -11,7 +11,6 @@ import { Error404 } from './es/pages/error404/error404'
 
 //Pagina en construcion 
 import { Constructions } from './es/pages/contruction/construction';
-import Exampol from './es/pages/exampol/page';
 
 export default function App() {
   return (
@@ -26,7 +25,6 @@ export default function App() {
               <Route path='/contacto' element={<Contact />} />
               <Route path='/linea-de-negocios' element={<Constructions />} />
               <Route path='/trabaja-con-nosotros' element={<WorkWithUs />} />
-              <Route path='/exampol' element={<Exampol />} />
               
               {/*Error 404*/}
               <Route path='*' element={<Error404 />} />
