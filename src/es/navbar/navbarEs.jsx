@@ -17,42 +17,42 @@ const Navbar = () => {
   };
 
   return (
-    <nav className='bg-white shadow-lg z-50 fixed w-full'>
-      <div className='max-w-7xl mx-auto px-2 sm:px-6 lg:px-8'>
+    <nav className='fixed z-50 w-full bg-white shadow-lg'>
+      <div className='px-2 mx-auto max-w-7xl sm:px-6 lg:px-8'>
         <div className='relative flex items-center justify-between h-28'>
-          <div className='absolute inset-y-0 left-0 flex items-center sm:hidden transition-all'>
+          <div className='absolute inset-y-0 left-0 flex items-center transition-all sm:hidden'>
             {/* Mobile menu button */}
             <button
               type='button'
-              className='inline-flex items-center justify-center p-2 rounded-md text-customRed hover:text-white hover:bg-customBlue focus:outline-none focus:ring-2 focus:ring-inset transition-all'
+              className='inline-flex items-center justify-center p-2 transition-all rounded-md text-customRed hover:text-white hover:bg-customBlue focus:outline-none focus:ring-2 focus:ring-inset'
               aria-controls='mobile-menu'
               aria-expanded={isOpen}
               onClick={toggleMenu}
             >
               <span className='sr-only'>Open main menu</span>
               {!isOpen ? (
-                <svg className='block h-6 w-6' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>
+                <svg className='block w-6 h-6' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M4 6h16M4 12h16m-7 6h7' />
                 </svg>
               ) : (
-                <svg className='block h-6 w-6' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>
+                <svg className='block w-6 h-6' xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor' aria-hidden='true'>
                   <path strokeLinecap='round' strokeLinejoin='round' strokeWidth='2' d='M6 18L18 6M6 6l12 12' />
                 </svg>
               )}
             </button>
           </div>
-          <div className='flex-1 flex items-center justify-center sm:items-stretch'>
+          <div className='flex items-center justify-center flex-1 sm:items-stretch'>
             <a href='/' className='flex-shrink-0 sm:mr-10'>
               <Logo additionalClasses="h-20 w-auto" /> {/* Reemplaza 'logo.png' con el path del logo */}
             </a>
-            <div className='hidden sm:flex sm:ml-6 items-center justify-center'>
+            <div className='items-center justify-center hidden sm:flex sm:ml-6'>
               <div className='flex space-x-4 text-customBlue'>
                 {/* Navigation Links */}
-                <NavLink to='/' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Inicio</NavLink>
-                <NavLink to='/nosotros' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Nosotros</NavLink>
-                <NavLink to='/linea-de-negocios' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Líneas de Negocios</NavLink>
-                <NavLink to='/trabaja-con-nosotros' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Trabaja con Nosotros</NavLink>
-                <NavLink to='/contacto' activeClassName='text-customRed underline' className='hover:text-text-customRed px-3 py-2 rounded-md text-sm font-medium'>Contacto</NavLink>
+                <NavLink to='/' activeClassName='text-customRed underline' className='px-3 py-2 text-sm font-medium rounded-md hover:text-text-customRed'>Inicio</NavLink>
+                <NavLink to='/nosotros' activeClassName='text-customRed underline' className='px-3 py-2 text-sm font-medium rounded-md hover:text-text-customRed'>Nosotros</NavLink>
+                <NavLink to='/linea-de-negocios' activeClassName='text-customRed underline' className='px-3 py-2 text-sm font-medium rounded-md hover:text-text-customRed'>Líneas de Negocios</NavLink>
+                <NavLink to='/trabaja-con-nosotros' activeClassName='text-customRed underline' className='px-3 py-2 text-sm font-medium rounded-md hover:text-text-customRed'>Trabaja con Nosotros</NavLink>
+                <NavLink to='/contacto' activeClassName='text-customRed underline' className='px-3 py-2 text-sm font-medium rounded-md hover:text-text-customRed'>Contacto</NavLink>
               </div>
             </div>
           </div>
@@ -61,13 +61,13 @@ const Navbar = () => {
 
       {/* Mobile menu, show/hide based on menu state. */}
       {isOpen && (
-        <div className='sm:hidden grid items-center text-customBlue'>
+        <div className='grid items-center sm:hidden text-customBlue'>
           <div className='px-2 pt-2 pb-3 space-y-1 text-center'>
-            <NavLink to='/' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Inicio</NavLink>
-            <NavLink to='/nosotros' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Nosotros</NavLink>
-            <NavLink to='/linea-de-negocios' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Líneas de Negocios</NavLink>
-            <NavLink to='/trabaja-con-nosotros' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Trabaja con Nosotros</NavLink>
-            <NavLink to='/contacto' activeClassName='text-customRed' className='hover:text-customRed block px-3 py-2 rounded-md text-sm font-medium'>Contacto</NavLink>
+            <NavLink to='/' activeClassName='text-customRed' className='block px-3 py-2 text-sm font-medium rounded-md hover:text-customRed'>Inicio</NavLink>
+            <NavLink to='/nosotros' activeClassName='text-customRed' className='block px-3 py-2 text-sm font-medium rounded-md hover:text-customRed'>Nosotros</NavLink>
+            <NavLink to='/linea-de-negocios' activeClassName='text-customRed' className='block px-3 py-2 text-sm font-medium rounded-md hover:text-customRed'>Líneas de Negocios</NavLink>
+            <NavLink to='/trabaja-con-nosotros' activeClassName='text-customRed' className='block px-3 py-2 text-sm font-medium rounded-md hover:text-customRed'>Trabaja con Nosotros</NavLink>
+            <NavLink to='/contacto' activeClassName='text-customRed' className='block px-3 py-2 text-sm font-medium rounded-md hover:text-customRed'>Contacto</NavLink>
           </div>
         </div>
       )}
