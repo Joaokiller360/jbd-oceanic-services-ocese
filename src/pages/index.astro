@@ -12,8 +12,8 @@ import { empresa } from '@/data/sitio';
 
 <Base
   portada
-  titulo="JB Oceanic Services OCESE | Agenciamiento marítimo en Esmeraldas, Ecuador"
-  descripcion="Agenciamiento marítimo y servicios logísticos en los principales puertos del Ecuador: documentación, practicaje, inspecciones, agente protector y proyectos offshore."
+  titulo="Agenciamiento marítimo en Esmeraldas | JB Oceanic Services"
+  descripcion="Agencia marítima en los principales puertos del Ecuador: documentación, practicaje, inspecciones, agente protector y proyectos offshore."
 >
   <section class="hero" aria-labelledby="titulo">
     <div class="puerto">
@@ -98,11 +98,11 @@ import { empresa } from '@/data/sitio';
   }
   .puerto {
     position: absolute;
-    left: 50%;
+    /* Centra la grúa (al 38 % del video) sin despegarlo nunca del borde izquierdo */
+    left: min(0px, calc(50% - var(--ancho) * 0.38));
     bottom: min(0px, calc(100svh - 62vw));
     width: var(--ancho);
     aspect-ratio: 1600 / 844;
-    transform: translateX(-38%);
     mask-image: linear-gradient(transparent, #000 22%);
   }
   .puerto video {
@@ -116,7 +116,6 @@ import { empresa } from '@/data/sitio';
     }
     .puerto {
       left: 0;
-      transform: none;
     }
     .bajada {
       position: absolute;

@@ -12,6 +12,9 @@ interface Props {
   portada?: boolean;
 }
 const { titulo, descripcion, portada = false } = Astro.props;
+// Sin barra final, igual que los enlaces del sitio
+const ruta = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
+const canonica = new URL(ruta, Astro.site).href;
 ---
 
 <!doctype html>
@@ -22,10 +25,18 @@ const { titulo, descripcion, portada = false } = Astro.props;
     <title>{titulo}</title>
     <meta name="description" content={descripcion} />
     <meta name="theme-color" content={portada ? '#f8e4de' : '#ffffff'} />
+    {ruta === '/404' ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonica} />}
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JB Oceanic Services OCESE" />
+    <meta property="og:url" content={canonica} />
     <meta property="og:locale" content="es_EC" />
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Buque de carga rodada en el puerto de Esmeraldas al amanecer" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/icon/favicon.svg" />
     {import.meta.env.PROD && <Analytics />}
   </head>
