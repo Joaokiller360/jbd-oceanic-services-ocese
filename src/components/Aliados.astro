@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import Pausa from './Pausa.astro';
+import flopec from '@/assets/aliados/flopec.webp';
+import remar from '@/assets/aliados/remar.svg';
+
+// Para sumar un aliado basta con añadirlo aquí
+const aliados = [
+  { logo: flopec, nombre: 'EP Flopec, Empresa Pública Flota Petrolera Ecuatoriana', alto: 'h-24 lg:h-36' },
+  { logo: remar, nombre: 'Remar', alto: 'h-24 lg:h-36' },
+];
+// La cinta son dos mitades iguales; cada una repite los logos hasta llenar el ancho
+const VUELTAS = Math.max(1, Math.ceil(6 / aliados.length));
+const mitad = Array.from({ length: VUELTAS }, () => aliados).flat();
+---
+
+<section class="py-20 lg:py-28" aria-labelledby="aliados-titulo">
+  <div class="marco flex items-center justify-between gap-6">
+    <h2 id="aliados-titulo" class="casco text-seccion text-marino">Aliados estratégicos</h2>
+    <Pausa objetivo="cinta-aliados" nombre="el carrusel de aliados" suelto />
+  </div>
+
+  <div class="carrusel mt-12 lg:mt-16">
+    <div id="cinta-aliados" class="cinta">
+      {
+        [0, 1].map((copia) => (
+          <ul aria-hidden={copia === 1 ? 'true' : undefined}>
+            {mitad.map((a, i) => {
+              // Solo la primera aparición de cada logo se anuncia; el resto es relleno visual
+              const repetido = copia === 1 || i >= aliados.length;
+              return (
+                <li aria-hidden={repetido ? 'true' : undefined}>
+                  {a.logo.format === 'svg' ? (
+                    <img src={a.logo.src} alt={repetido ? '' : a.nombre} width={a.logo.width} height={a.logo.height} class={`${a.alto} w-auto max-w-none`} />
+                  ) : (
+                    <Image src={a.logo} alt={repetido ? '' : a.nombre} loading="eager" class={`${a.alto} w-auto max-w-none`} />
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .carrusel {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
+  }
+  .cinta {
+    display: flex;
+    width: max-content;
+    animation: deslizar 38s linear infinite;
+  }
+  .cinta ul {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+  /* El espacio va dentro de cada logo para que las dos mitades midan lo mismo y el bucle no salte */
+  .cinta li {
+    flex-shrink: 0;
+    padding-inline: clamp(2rem, 4.5vw, 4.5rem);
+  }
+  .carrusel:hover .cinta,
+  .cinta[data-pausado] {
+    animation-play-state: paused;
+  }
+  @keyframes deslizar {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .carrusel {
+      mask-image: none;
+    }
+    .cinta {
+      width: auto;
+      justify-content: center;
+    }
+    .cinta ul {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem 0;
+    }
+    .cinta [aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import { servicios } from '@/data/sitio';
+---
+
+<section class="py-20 lg:py-28" aria-labelledby="servicios-titulo">
+  <div class="marco">
+    <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+      <h2 id="servicios-titulo" class="casco text-seccion max-w-[16ch] text-marino">Seis servicios de agencia marítima</h2>
+      <a href="/linea-de-negocios" class="enlace text-marino">Ver todas las líneas de negocio</a>
+    </div>
+
+    <div class="franjas mt-10 lg:mt-14" data-franjas>
+      {
+        servicios.map((s, i) => (
+          <article class="franja sobre-oscuro" data-franja data-abierta={i === 0 ? '' : undefined}>
+            <Image src={s.foto} alt={s.alt} widths={[640, 1250]} sizes="(min-width: 64rem) 760px, 100vw" style={`object-position:${s.foco}`} />
+            <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`franja-${s.id}`}>
+              <span class="casco">{s.nombre}</span>
+            </button>
+            <div class="detalle" id={`franja-${s.id}`}>
+              <p>{s.resumen}</p>
+              <a href={`/linea-de-negocios/${s.ruta}`} class="enlace" aria-label={`Ver el servicio: ${s.nombre}`}>Ver el servicio</a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .franjas {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .franja {
+    position: relative;
+    overflow: hidden;
+    height: 5.5rem;
+    border-radius: 0.375rem;
+    background: var(--color-noche);
+    color: #fff;
+    transition: height 0.6s var(--ease-marea);
+  }
+  .franja[data-abierta] {
+    height: 21rem;
+  }
+  .franja :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .franja::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, rgb(11 16 56 / 0.95), rgb(11 16 56 / 0.72) 30%, rgb(11 16 56 / 0) 68%);
+  }
+  button {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+  }
+  .franja button:focus-visible {
+    outline-offset: -5px;
+  }
+  button span {
+    position: absolute;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.6rem;
+    font-size: 1.3rem;
+    transition: transform 0.6s var(--ease-marea);
+  }
+  .franja[data-abierta] button span {
+    transform: translateY(-7rem);
+  }
+  .detalle {
+    position: absolute;
+    z-index: 3;
+    left: 1.25rem;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    height: 6.25rem;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      opacity 0.25s,
+      visibility 0.25s;
+  }
+  .detalle a {
+    display: inline-block;
+    margin-top: 0.4rem;
+  }
+  .franja[data-abierta] .detalle {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 0.25s;
+  }
+  .franja[data-abierta] .detalle a {
+    pointer-events: auto;
+  }
+
+  @media (width >= 64rem) {
+    .franjas {
+      flex-direction: row;
+      height: min(33rem, 64svh);
+    }
+    .franja,
+    .franja[data-abierta] {
+      height: 100%;
+    }
+    .franja {
+      flex: 1 1 0;
+      min-width: 0;
+      transition: flex-grow 0.75s var(--ease-marea);
+    }
+    .franja[data-abierta] {
+      flex-grow: 6.5;
+    }
+    .franja:not([data-abierta])::before {
+      background: linear-gradient(to top, rgb(11 16 56 / 0.92), rgb(11 16 56 / 0.62));
+    }
+    .franja:not([data-abierta]):hover::before {
+      background: rgb(29 36 124 / 0.72);
+    }
+    /* Cerrada: el nombre va en vertical, como la marca de un contenedor */
+    button span {
+      left: 50%;
+      right: auto;
+      bottom: 1.75rem;
+      font-size: 1.3rem;
+      white-space: nowrap;
+      writing-mode: vertical-rl;
+      transform: translateX(-50%) rotate(180deg);
+      transition: none;
+    }
+    .franja[data-abierta] button span {
+      left: 2rem;
+      bottom: 8.5rem;
+      font-size: 2.25rem;
+      writing-mode: horizontal-tb;
+      transform: none;
+      animation: aparecer 0.5s 0.2s both;
+    }
+    .detalle {
+      left: 2rem;
+      right: auto;
+      bottom: 1.75rem;
+      width: 26rem;
+    }
+  }
+  @keyframes aparecer {
+    from {
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const franjas = [...document.querySelectorAll<HTMLElement>('[data-franja]')];
+  const abrir = (una: HTMLElement) =>
+    franjas.forEach((f) => {
+      f.toggleAttribute('data-abierta', f === una);
+      f.querySelector('button')!.setAttribute('aria-expanded', String(f === una));
+    });
+  franjas.forEach((f) => {
+    f.querySelector('button')!.addEventListener('click', () => abrir(f));
+    // Con ratón basta detenerse un instante; así no salta al cruzar de paso
+    let espera = 0;
+    f.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' && matchMedia('(min-width: 64rem)').matches) espera = window.setTimeout(() => abrir(f), 90);
+    });
+    f.addEventListener('pointerleave', () => clearTimeout(espera));
+  });
+</script>

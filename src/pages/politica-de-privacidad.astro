@@ -1,0 +1,54 @@
+---
+import Legal from '@/layouts/Legal.astro';
+import { empresa } from '@/data/sitio';
+---
+
+<Legal titulo="Política de privacidad" descripcion="Qué datos personales recoge este sitio, para qué se usan y cómo ejercer sus derechos." actualizado="diciembre de 2026">
+  <p>
+    {empresa.nombre} es responsable de los datos personales que usted entrega en este sitio. Los tratamos conforme a la
+    Ley Orgánica de Protección de Datos Personales del Ecuador.
+  </p>
+
+  <h2>Qué datos recogemos</h2>
+  <ul>
+    <li>En los formularios: nombre, correo, teléfono y el mensaje que usted escribe.</li>
+    <li>Al navegar: datos de uso, como las páginas visitadas, el tipo de dispositivo y el país.</li>
+  </ul>
+  <p>No pedimos datos de salud, financieros ni otros datos sensibles. Por favor, no los incluya en el mensaje.</p>
+
+  <h2>Para qué los usamos</h2>
+  <ul>
+    <li>Responder su solicitud y preparar el servicio que nos pide.</li>
+    <li>Evaluar su postulación, si nos escribe desde «Trabaja con nosotros».</li>
+    <li>Saber qué páginas se visitan y mejorar el sitio.</li>
+  </ul>
+  <p>Tratamos los datos del formulario porque usted nos los envía para ese fin. No los vendemos.</p>
+
+  <h2>Quién más interviene</h2>
+  <p>Usamos proveedores que procesan datos para que el sitio funcione, y que pueden estar fuera del Ecuador:</p>
+  <ul>
+    <li>EmailJS, que entrega en nuestro correo los mensajes de los formularios.</li>
+    <li>Vercel, que mide las visitas al sitio.</li>
+    <li>Google Maps, que muestra el mapa de la página de contacto y puede usar cookies propias.</li>
+  </ul>
+  <p>También podemos entregar datos a una autoridad cuando la ley lo exija.</p>
+
+  <h2>Cuánto tiempo los guardamos</h2>
+  <p>
+    Conservamos los datos el tiempo necesario para atender su solicitud o postulación y para cumplir nuestras
+    obligaciones legales. Después los eliminamos.
+  </p>
+
+  <h2>Sus derechos</h2>
+  <p>
+    Usted puede pedir acceso a sus datos, corregirlos, actualizarlos o eliminarlos, oponerse a su uso y solicitar su
+    portabilidad. También puede retirar su consentimiento en cualquier momento.
+  </p>
+  <p>
+    Para hacerlo, escriba a <a href={`mailto:${empresa.correo}`}>{empresa.correo}</a> e indique qué solicita. Si no queda
+    conforme, puede acudir a la Superintendencia de Protección de Datos Personales del Ecuador.
+  </p>
+
+  <h2>Cambios en esta política</h2>
+  <p>Si cambiamos la forma en que usamos sus datos, actualizaremos esta página y su fecha.</p>
+</Legal>

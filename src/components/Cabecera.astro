@@ -1,0 +1,111 @@
+---
+import { menu, empresa } from '@/data/sitio';
+interface Props {
+  portada: boolean;
+}
+const { portada } = Astro.props;
+const ruta = Astro.url.pathname.replace(/(\.html|\/)$/, '') || '/';
+// 'page' en la propia página; 'true' en las que cuelgan de ella
+const actual = (href: string) =>
+  href === ruta ? 'page' : href !== '/' && ruta.startsWith(`${href}/`) ? 'true' : undefined;
+---
+
+<header data-cabecera data-portada={portada || undefined} class="fixed inset-x-0 top-0 z-50 text-marino">
+  <div class="marco flex h-20 items-center justify-between gap-6">
+    <a href="/" class="shrink-0" aria-label={`${empresa.nombre}, inicio`}>
+      <img src="/icon/logo.svg" alt="" width="58" height="69" class="h-[4.25rem] w-auto" />
+    </a>
+
+    <nav aria-label="Principal" class="hidden items-center gap-6 lg:flex xl:gap-8">
+      {
+        menu.map(({ href, texto }) => (
+          <a href={href} aria-current={actual(href)} class="nav-enlace py-3 text-base font-medium">
+            {texto}
+          </a>
+        ))
+      }
+      <a href="/contacto" aria-current={actual('/contacto')} class="boton-rojo min-h-11 px-5 py-2">Contacto</a>
+    </nav>
+
+    <button
+      type="button"
+      data-abrir-menu
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="menu-movil"
+      class="boton-rojo min-h-11 px-5 py-2 lg:hidden">Menú</button
+    >
+  </div>
+</header>
+
+<dialog
+  id="menu-movil"
+  aria-label="Menú"
+  class="sobre-oscuro m-0 h-dvh max-h-none w-screen max-w-none bg-marino text-white backdrop:bg-noche"
+>
+  <div class="marco flex min-h-full flex-col pb-8">
+    <div class="flex h-20 shrink-0 items-center justify-between">
+      <img src="/icon/logo-blanco.svg" alt="" width="58" height="69" class="h-[4.25rem] w-auto" />
+      <button type="button" data-cerrar-menu class="boton-blanco min-h-11 px-5 py-2">Cerrar</button>
+    </div>
+    <nav aria-label="Principal, móvil" class="my-auto flex flex-col py-8">
+      {
+        [...menu, { href: '/contacto', texto: 'Contacto' }].map(({ href, texto }, i) => (
+          <a
+            href={href}
+            aria-current={actual(href)}
+            class="casco entra border-t border-white/25 py-5 text-[1.7rem] aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+            style={`--i:${i - 1}`}
+          >
+            {texto}
+          </a>
+        ))
+      }
+    </nav>
+    <a href={empresa.telefonoHref} class="boton-blanco w-full">Llamar al {empresa.telefono}</a>
+  </div>
+</dialog>
+
+<style>
+  header {
+    background: #fff;
+    transition:
+      background-color 0.35s var(--ease-marea),
+      box-shadow 0.35s var(--ease-marea);
+  }
+  header[data-portada]:not([data-bajada]) {
+    background: transparent;
+  }
+  header[data-bajada] {
+    box-shadow: 0 1px 0 var(--color-linea);
+  }
+  .nav-enlace {
+    background: linear-gradient(var(--color-rojo), var(--color-rojo)) 0 calc(100% - 0.55rem) / 0 2px no-repeat;
+    transition: background-size 0.4s var(--ease-marea);
+  }
+  .nav-enlace:hover,
+  .nav-enlace[aria-current] {
+    background-size: 100% 2px;
+  }
+</style>
+
+<script>
+  const cabecera = document.querySelector<HTMLElement>('[data-cabecera]')!;
+  const marcar = () => cabecera.toggleAttribute('data-bajada', scrollY > 24);
+  addEventListener('scroll', marcar, { passive: true });
+  marcar();
+
+  const menu = document.querySelector<HTMLDialogElement>('#menu-movil')!;
+  const abrir = document.querySelector<HTMLButtonElement>('[data-abrir-menu]')!;
+  abrir.addEventListener('click', () => {
+    menu.showModal();
+    abrir.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden';
+  });
+  menu.querySelector('[data-cerrar-menu]')!.addEventListener('click', () => menu.close());
+  menu.addEventListener('close', () => {
+    abrir.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+  });
+  matchMedia('(min-width: 64rem)').addEventListener('change', (e) => e.matches && menu.close());
+</script>

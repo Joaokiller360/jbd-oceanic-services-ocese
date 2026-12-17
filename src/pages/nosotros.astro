@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Banderas from '@/components/Banderas.astro';
+import Aliados from '@/components/Aliados.astro';
+import cubierta from '@/assets/fotos/cubierta.jpg';
+
+const valores = ['Seguridad', 'Pasión', 'Excelencia', 'Integridad'];
+---
+
+<Base
+  titulo="Nosotros | JB Oceanic Services OCESE"
+  descripcion="JB OCESE nació en 2023 para dar al mercado ecuatoriano un socio confiable en agenciamiento marítimo y logística de abastecimiento."
+>
+  <section class="marco grid gap-8 py-14 lg:grid-cols-12 lg:items-end lg:py-20">
+    <h1 class="casco text-titular text-marino lg:col-span-8">
+      <span class="linea"><span>Una agencia joven</span></span>
+      <span class="linea"><span style="--i:1">con base en Esmeraldas</span></span>
+    </h1>
+    <p class="entra text-lg lg:col-span-4" style="--i:2">
+      JB OCESE nació en 2023 por iniciativa de un grupo de especialistas en servicio marítimo, para ser un socio
+      confiable del comercio exterior ecuatoriano.
+    </p>
+  </section>
+
+  <div class="foto">
+    <Image src={cubierta} alt="Cubierta de un buque tanque al atardecer, vista desde el puente" widths={[900, 1600, 2364]} sizes="100vw" loading="eager" />
+  </div>
+
+  <section class="marco grid gap-x-16 gap-y-14 py-20 lg:grid-cols-2 lg:py-28" aria-label="Misión y visión">
+    <div>
+      <h2 class="casco text-seccion text-marino">Misión</h2>
+      <p class="text-sub mt-5 leading-normal">
+        Brindar soluciones seguras, efectivas y personalizadas en agenciamiento marítimo y logística de abastecimiento,
+        integrando servicios especializados a través de un equipo de expertos.
+      </p>
+    </div>
+    <div>
+      <h2 class="casco text-seccion text-marino">Visión</h2>
+      <p class="text-sub mt-5 leading-normal">
+        Ser reconocidos en Ecuador como una plataforma logística de vanguardia, que ofrece soluciones efectivas a sus
+        clientes, con altos estándares de calidad y seguridad.
+      </p>
+    </div>
+  </section>
+
+  <section class="sobre-oscuro bg-noche py-20 text-white lg:py-28" aria-labelledby="valores-titulo">
+    <div class="marco">
+      <h2 id="valores-titulo" class="casco text-seccion">Cuatro valores, cuatro banderas</h2>
+      <ul class="mt-12 grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-4 lg:gap-x-10">
+        {
+          valores.map((v) => (
+            <li>
+              <Banderas texto={v[0]} etiqueta={`Bandera de señales de la letra ${v[0]}`} class="h-32 lg:h-52" />
+              <h3 class="casco mt-3 text-center text-[clamp(1.2rem,2vw,1.9rem)]">{v}</h3>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Aliados />
+</Base>
+
+<style>
+  .foto {
+    height: clamp(18rem, 68svh, 44rem);
+    overflow: hidden;
+  }
+  .foto :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+    animation: acercar 2.2s var(--ease-marea) both;
+  }
+  @keyframes acercar {
+    from {
+      transform: scale(1.12);
+    }
+  }
+</style>

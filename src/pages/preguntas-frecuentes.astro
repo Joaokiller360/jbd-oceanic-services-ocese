@@ -1,0 +1,130 @@
+---
+import Base from '@/layouts/Base.astro';
+import { empresa } from '@/data/sitio';
+
+const grupos = [
+  {
+    titulo: 'Sobre la agencia',
+    preguntas: [
+      {
+        p: '¿Qué hace una agencia marítima?',
+        r: 'Representa al buque en el puerto. Presenta su documentación, coordina con las autoridades, el práctico y la terminal, y atiende lo que necesitan el buque y su tripulación hasta el zarpe.',
+      },
+      {
+        p: '¿En qué puertos trabajan?',
+        r: 'Atendemos buques en los principales puertos del Ecuador. Nuestra oficina está en Esmeraldas.',
+      },
+      {
+        p: '¿Atienden tráfico internacional y cabotaje?',
+        r: 'Sí. Atendemos buques que llegan del exterior y buques que navegan entre puertos del país.',
+      },
+    ],
+  },
+  {
+    titulo: 'Antes de la escala',
+    preguntas: [
+      {
+        p: '¿Qué datos necesitan para empezar?',
+        r: 'El nombre del buque, el puerto, la fecha estimada de arribo y la operación prevista. Con eso le indicamos qué documentos hacen falta.',
+      },
+      {
+        p: '¿Cómo pido una cotización?',
+        r: 'Use el formulario de contacto o escríbanos al correo con los datos del buque y del servicio que necesita.',
+      },
+      {
+        p: '¿También coordinan el practicaje?',
+        r: 'Sí. Pedimos el práctico para la hora prevista y seguimos la maniobra de entrada y salida con el capitán y la terminal.',
+      },
+    ],
+  },
+  {
+    titulo: 'Durante la escala',
+    preguntas: [
+      {
+        p: '¿Qué es un agente protector?',
+        r: 'Es el agente que nombra el armador para cuidar sus intereses cuando el agente principal lo designa el fletador. Sigue la operación, revisa tiempos y gastos, e informa al armador.',
+      },
+      {
+        p: '¿Pueden coordinar una inspección a bordo?',
+        r: 'Sí. Indíquenos qué tipo de inspección necesita y quién la solicita, y la coordinamos con la terminal dentro del tiempo de la escala.',
+      },
+    ],
+  },
+];
+---
+
+<Base
+  titulo="Preguntas frecuentes | JB Oceanic Services OCESE"
+  descripcion="Qué hace una agencia marítima, en qué puertos de Ecuador trabajamos y qué datos necesitamos para atender su buque."
+>
+  <div class="marco py-14 lg:py-20">
+    <h1 class="casco text-titular text-marino">
+      <span class="linea"><span>Preguntas</span></span>
+      <span class="linea"><span style="--i:1">frecuentes</span></span>
+    </h1>
+
+    <div class="mt-14 grid gap-16 lg:mt-20">
+      {
+        grupos.map((g) => (
+          <section class="grid gap-x-12 gap-y-4 lg:grid-cols-12" aria-label={g.titulo}>
+            <h2 class="casco text-[clamp(1.4rem,2.2vw,2rem)] text-marino lg:col-span-4">{g.titulo}</h2>
+            <div class="border-b border-linea lg:col-span-8">
+              {g.preguntas.map(({ p, r }) => (
+                <details class="border-t border-linea">
+                  <summary class="flex cursor-pointer items-center justify-between gap-6 py-5 text-lg font-semibold hover:text-rojo">
+                    {p}
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0" aria-hidden="true">
+                      <path d="M3 10h14" />
+                      <path class="palo" d="M10 3v14" />
+                    </svg>
+                  </summary>
+                  <p class="max-w-[42rem] pb-6 text-lg">{r}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="sobre-oscuro bg-marino py-20 text-white lg:py-24">
+    <div class="marco flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+      <h2 class="casco text-seccion max-w-[18ch]">¿Tiene otra pregunta sobre su escala?</h2>
+      <div class="flex flex-wrap gap-3">
+        <a href="/contacto" class="boton-blanco">Escribirnos</a>
+        <a href={empresa.telefonoHref} class="boton text-white shadow-[inset_0_0_0_1.5px_currentColor] hover:bg-white hover:text-marino">Llamar al {empresa.telefono}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  summary {
+    list-style: none;
+    transition: color 0.2s;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .palo {
+    transform-origin: center;
+    transition: transform 0.35s var(--ease-marea);
+  }
+  details[open] .palo {
+    transform: scaleY(0);
+  }
+  details {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    height: 0;
+    overflow: hidden;
+    transition:
+      height 0.4s var(--ease-marea),
+      content-visibility 0.4s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+  }
+</style>

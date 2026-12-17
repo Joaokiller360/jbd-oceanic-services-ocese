@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Escala from '@/components/Escala.astro';
+import Servicios from '@/components/Servicios.astro';
+import Banderas from '@/components/Banderas.astro';
+import Pausa from '@/components/Pausa.astro';
+import Aliados from '@/components/Aliados.astro';
+import atardecer from '@/assets/fotos/puerto-atardecer.jpg';
+import { empresa } from '@/data/sitio';
+---
+
+<Base
+  portada
+  titulo="JB Oceanic Services OCESE | Agenciamiento marítimo en Esmeraldas, Ecuador"
+  descripcion="Agenciamiento marítimo y servicios logísticos en los principales puertos del Ecuador: documentación, practicaje, inspecciones, agente protector y proyectos offshore."
+>
+  <section class="hero" aria-labelledby="titulo">
+    <div class="puerto">
+      <video id="video-portada" autoplay muted loop playsinline poster="/video/puerto.jpg" aria-label="Grúa de puerto y buque portacontenedores al atardecer">
+        <source src="/video/puerto.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="marco relative pt-28 lg:pt-32">
+      <h1 id="titulo" class="casco text-titular text-marino">
+        <span class="linea"><span>Agenciamiento marítimo</span></span>
+        <span class="linea"><span style="--i:1">y servicios logísticos</span></span>
+      </h1>
+      <div class="entra bajada" style="--i:3">
+        <p class="text-lg leading-snug text-tinta lg:text-xl">
+          Atendemos su buque en los principales puertos del Ecuador, con base en Esmeraldas.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/contacto" class="boton-rojo max-[374px]:px-4 max-[374px]:text-sm">Solicitar agencia</a>
+          <a href="/linea-de-negocios" class="boton-linea text-marino max-[374px]:px-4 max-[374px]:text-sm">Ver servicios</a>
+        </div>
+      </div>
+    </div>
+    <Pausa objetivo="video-portada" nombre="el video" />
+  </section>
+
+  <Escala />
+  <Servicios />
+
+  <section class="sobre-oscuro overflow-hidden bg-noche pb-20 text-white lg:pb-28" aria-labelledby="proposito">
+    <Banderas texto="JB OCESE" letras etiqueta="Banderas de señales que deletrean JB OCESE" class="h-32 sm:h-64 lg:h-[20rem]" />
+    <div class="marco mt-6 grid gap-8 lg:mt-8 lg:grid-cols-12 lg:items-end">
+      <h2 id="proposito" class="casco text-seccion lg:col-span-8">
+        Nuestro propósito: soluciones logísticas efectivas e innovadoras
+      </h2>
+      <p class="text-lg lg:col-span-4">
+        En el mar, cada bandera es una letra. Estas dicen JB&nbsp;OCESE en el Código Internacional de Señales.
+      </p>
+    </div>
+  </section>
+
+  <section class="nosotros" data-ventana aria-labelledby="nosotros-titulo">
+    <div class="ventana sobre-oscuro">
+      <Image src={atardecer} alt="Buque de carga rodada en el puerto de Esmeraldas al amanecer" widths={[900, 1600, 2400]} sizes="100vw" />
+      <div class="marco relative flex h-full flex-col justify-end pb-14 text-white lg:pb-20">
+        <h2 id="nosotros-titulo" class="casco text-seccion max-w-[15ch]">Esmeraldas, seis de la mañana</h2>
+        <p class="mt-4 max-w-[34rem] text-lg">
+          Desde 2023 trabajamos en este puerto como socio del comercio exterior ecuatoriano.
+        </p>
+        <div class="mt-7"><a href="/nosotros" class="boton-blanco">Conocer la empresa</a></div>
+      </div>
+    </div>
+  </section>
+
+  <Aliados />
+
+  <section class="bg-niebla py-20 lg:py-28" aria-labelledby="contacto-titulo">
+    <div class="marco grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <h2 id="contacto-titulo" class="casco text-seccion max-w-[14ch] text-marino">¿Su buque viene a Ecuador?</h2>
+        <p class="mt-5 max-w-[34rem] text-lg">
+          Escríbanos con el nombre del buque, el puerto y la fecha estimada de arribo.
+        </p>
+        <a href="/contacto" class="boton-rojo mt-8">Solicitar agencia</a>
+      </div>
+      <div class="grid justify-items-start gap-4 text-marino lg:col-span-5">
+        <a href={empresa.telefonoHref} class="enlace casco text-[clamp(1.6rem,2.8vw,2.6rem)]">{empresa.telefono}</a>
+        <a href={`mailto:${empresa.correo}`} class="enlace text-lg break-all">{empresa.correo}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    --ancho: max(100vw, 92svh);
+    position: relative;
+    height: 100svh;
+    min-height: 38rem;
+    overflow: hidden;
+    /* Mismos tonos que la primera fila del video, para que el cielo continúe */
+    background: linear-gradient(90deg, #e4d0d0, #fae5e1 25%, #feefe8 50% 78%, #f6e4df);
+  }
+  .puerto {
+    position: absolute;
+    left: 50%;
+    bottom: min(0px, calc(100svh - 62vw));
+    width: var(--ancho);
+    aspect-ratio: 1600 / 844;
+    transform: translateX(-38%);
+    mask-image: linear-gradient(transparent, #000 22%);
+  }
+  .puerto video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (width >= 64rem) {
+    .hero {
+      --ancho: 100vw;
+    }
+    .puerto {
+      left: 0;
+      transform: none;
+    }
+    .bajada {
+      position: absolute;
+      right: 0;
+      width: 24.5rem;
+      margin-top: 1.75rem;
+    }
+  }
+  @media (width < 64rem) {
+    .bajada {
+      margin-top: 1.25rem;
+      max-width: 30rem;
+    }
+  }
+  .ventana {
+    position: relative;
+    height: 100svh;
+    min-height: 34rem;
+    overflow: hidden;
+    background: var(--color-noche);
+  }
+  .ventana :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% 50%;
+  }
+  .ventana::before {
+    content: '';
+    position: absolute;
+    inset: 40% 0 0;
+    z-index: 1;
+    background: linear-gradient(to top, rgb(8 10 28 / 0.85), transparent);
+  }
+  .ventana .marco {
+    z-index: 2;
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!quieto) {
+    gsap.registerPlugin(ScrollTrigger);
+    // La foto se abre como una ventana de puente hasta ocupar toda la pantalla
+    gsap.fromTo(
+      '.ventana',
+      { clipPath: 'inset(16% 14% 16% 14% round 10px)' },
+      {
+        clipPath: 'inset(0% 0% 0% 0% round 0px)',
+        ease: 'none',
+        scrollTrigger: { trigger: '.ventana', start: 'top 85%', end: 'top 8%', scrub: true },
+      },
+    );
+    gsap.fromTo(
+      '.ventana img',
+      { scale: 1.18 },
+      { scale: 1, ease: 'none', scrollTrigger: { trigger: '.ventana', start: 'top bottom', end: 'bottom bottom', scrub: true } },
+    );
+  }
+</script>

@@ -1,0 +1,74 @@
+---
+interface Props {
+  /** id del video, o del elemento animado con CSS, que controla */
+  objetivo: string;
+  /** Con artículo, para la etiqueta: «Pausar el video» */
+  nombre: string;
+  /** En el flujo normal, en vez de sobre la esquina de su contenedor */
+  suelto?: boolean;
+}
+const { objetivo, nombre, suelto = false } = Astro.props;
+---
+
+<button type="button" data-pausa={objetivo} data-nombre={nombre} class:list={['pausa', suelto && 'suelto']} aria-label={`Pausar ${nombre}`}>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+    <path class="i-pausa" d="M6 4h4v16H6zM14 4h4v16h-4z"></path>
+    <path class="i-play" d="M7 4l13 8-13 8z"></path>
+  </svg>
+</button>
+
+<style>
+  .pausa {
+    position: absolute;
+    z-index: 2;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--color-noche);
+    color: #fff;
+    cursor: pointer;
+  }
+  .pausa.suelto {
+    position: static;
+  }
+  .pausa[hidden] {
+    display: none;
+  }
+  .pausa:hover {
+    background: var(--color-marino);
+  }
+  .pausa .i-play,
+  .pausa[data-pausado] .i-pausa {
+    display: none;
+  }
+  .pausa[data-pausado] .i-play {
+    display: block;
+  }
+</style>
+
+<script>
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLButtonElement>('[data-pausa]').forEach((boton) => {
+    const objetivo = document.getElementById(boton.dataset.pausa!)!;
+    const reflejar = (pausado: boolean) => {
+      boton.toggleAttribute('data-pausado', pausado);
+      boton.setAttribute('aria-label', `${pausado ? 'Reanudar' : 'Pausar'} ${boton.dataset.nombre}`);
+    };
+    if (objetivo instanceof HTMLVideoElement) {
+      objetivo.addEventListener('play', () => reflejar(false));
+      objetivo.addEventListener('pause', () => reflejar(true));
+      boton.addEventListener('click', () => (objetivo.paused ? objetivo.play() : objetivo.pause()));
+      if (quieto) objetivo.pause();
+      reflejar(objetivo.paused);
+    } else if (quieto) {
+      // La animación CSS ya está apagada: no hay nada que pausar
+      boton.hidden = true;
+    } else {
+      boton.addEventListener('click', () => reflejar(objetivo.toggleAttribute('data-pausado')));
+    }
+  });
+</script>

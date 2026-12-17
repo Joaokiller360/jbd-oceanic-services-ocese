@@ -1,0 +1,113 @@
+---
+import { empresa } from '@/data/sitio';
+interface Props {
+  boton: string;
+  mensaje: string;
+  ayuda: string;
+}
+const { boton, mensaje, ayuda } = Astro.props;
+---
+
+<form data-formulario class="grid gap-x-6 gap-y-6 sm:grid-cols-2">
+  <div class="campo sm:col-span-2">
+    <label for="name">Nombres y apellidos</label>
+    <input required type="text" id="name" name="name" autocomplete="name" />
+  </div>
+  <div class="campo">
+    <label for="email">Correo</label>
+    <input required type="email" id="email" name="email" autocomplete="email" />
+  </div>
+  <div class="campo">
+    <label for="number">Teléfono</label>
+    <input
+      required
+      type="tel"
+      id="number"
+      name="number"
+      autocomplete="tel"
+      pattern="[0-9+\(\)\s\-]{7,20}"
+      title="Solo números; puede incluir el código de país, por ejemplo +593"
+    />
+  </div>
+  <div class="campo sm:col-span-2">
+    <label for="message">{mensaje}</label>
+    <textarea required id="message" name="message" rows="5" aria-describedby="ayuda-mensaje"></textarea>
+    <p id="ayuda-mensaje" class="mt-2 text-base text-gris">{ayuda}</p>
+  </div>
+  <div class="sm:col-span-2">
+    <button type="submit" class="boton-rojo w-full disabled:opacity-60 sm:w-auto" data-texto={boton}>{boton}</button>
+    <p class="mt-4 text-base text-gris">
+      Usamos estos datos solo para responderle. Lea la <a href="/politica-de-privacidad" class="underline underline-offset-4 hover:text-marino">política de privacidad</a>.
+    </p>
+    <p data-estado role="status" class="mt-4 min-h-7 font-medium" data-correo={empresa.correo}></p>
+  </div>
+</form>
+
+<style>
+  label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #8791b0;
+    border-radius: 0.375rem;
+    background: #fff;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:hover,
+  textarea:hover {
+    border-color: var(--color-marino);
+  }
+  input:focus,
+  textarea:focus {
+    outline: none;
+    border-color: var(--color-marino);
+    box-shadow: 0 0 0 3px rgb(29 36 124 / 0.22);
+  }
+  input:user-invalid,
+  textarea:user-invalid {
+    border-color: var(--color-rojo);
+  }
+</style>
+
+<script>
+  // Identificadores públicos de EmailJS (los mismos del sitio anterior)
+  const SERVICIO = 'service_h9xc5fi';
+  const PLANTILLA = 'template_1bmkoc5';
+  const CLAVE = '0biM3Cjhn5bwlSsZR';
+
+  document.querySelectorAll<HTMLFormElement>('[data-formulario]').forEach((form) => {
+    const boton = form.querySelector('button')!;
+    const estado = form.querySelector<HTMLElement>('[data-estado]')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      boton.disabled = true;
+      boton.textContent = 'Enviando…';
+      estado.textContent = '';
+      try {
+        const { default: emailjs } = await import('@emailjs/browser');
+        await emailjs.sendForm(SERVICIO, PLANTILLA, form, { publicKey: CLAVE });
+        form.reset();
+        estado.style.color = 'var(--color-marino)';
+        estado.textContent = 'Mensaje enviado. Le responderemos a su correo.';
+      } catch {
+        estado.style.color = 'var(--color-rojo)';
+        estado.textContent = `No se pudo enviar. Su mensaje sigue aquí: inténtelo otra vez o escríbanos a ${estado.dataset.correo}.`;
+      } finally {
+        boton.disabled = false;
+        boton.textContent = boton.dataset.texto!;
+      }
+    });
+  });
+</script>

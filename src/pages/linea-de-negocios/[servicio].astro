@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Recorrido from '@/components/Recorrido.astro';
+import { servicios } from '@/data/sitio';
+
+export function getStaticPaths() {
+  return servicios.map((s, i) => ({
+    params: { servicio: s.ruta },
+    props: { s, siguiente: servicios[(i + 1) % servicios.length] },
+  }));
+}
+const { s, siguiente } = Astro.props;
+---
+
+<Base titulo={`${s.nombre} | JB Oceanic Services OCESE`} descripcion={s.resumen}>
+  <section class="marco grid gap-x-12 gap-y-6 pt-10 pb-10 lg:grid-cols-12 lg:items-end lg:pt-14 lg:pb-14" aria-labelledby="titulo">
+    <div class="lg:col-span-7">
+      <a href="/linea-de-negocios" class="enlace text-marino">Líneas de negocio</a>
+      <h1 id="titulo" class="casco mt-6 text-[clamp(1.8rem,0.9rem+4vw,4.75rem)] text-marino">
+        <span class="linea"><span>{s.nombre}</span></span>
+      </h1>
+    </div>
+    <p class="entra text-lg lg:col-span-5" style="--i:2">{s.detalle}</p>
+  </section>
+
+  <div class="marco">
+    <div class="foto overflow-hidden rounded-md">
+      <Image src={s.foto} alt={s.alt} widths={[640, 1250]} sizes="(min-width: 84rem) 84rem, 100vw" loading="eager" class="aspect-[4/3] w-full object-cover sm:aspect-[5/2]" style={`object-position:${s.foco}`} />
+    </div>
+  </div>
+
+  <section class="marco grid gap-x-16 gap-y-14 py-20 lg:grid-cols-2 lg:py-28" aria-label="Detalle del servicio">
+    <div>
+      <h2 class="casco text-[clamp(1.6rem,2.8vw,2.6rem)] text-marino">Qué hacemos</h2>
+      <ul class="mt-6">
+        {s.hacemos.map((t) => <li class="border-t border-linea py-4 text-lg">{t}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="casco text-[clamp(1.6rem,2.8vw,2.6rem)] text-marino">Qué necesitamos de usted</h2>
+      <ul class="mt-6">
+        {s.necesitamos.map((t) => <li class="border-t border-linea py-4 text-lg">{t}</li>)}
+      </ul>
+      <a href="/contacto" class="boton-rojo mt-6">Solicitar este servicio</a>
+    </div>
+  </section>
+
+  <section class="bg-niebla py-20 lg:py-24" aria-labelledby="recorrido-titulo">
+    <div class="marco">
+      <h2 id="recorrido-titulo" class="casco text-[clamp(1.6rem,2.8vw,2.6rem)] text-marino">En qué momento de la escala intervenimos</h2>
+      <div class="mt-8 lg:mt-12"><Recorrido activas={s.etapas} /></div>
+    </div>
+  </section>
+
+  <a href={`/linea-de-negocios/${siguiente.ruta}`} class="siguiente sobre-oscuro group relative block overflow-hidden bg-noche text-white">
+    <Image src={siguiente.foto} alt="" widths={[640, 1250]} sizes="100vw" class="absolute inset-0 h-full w-full object-cover opacity-45 transition duration-700 ease-marea group-hover:scale-[1.03] group-hover:opacity-60" style={`object-position:${siguiente.foco}`} />
+    <span class="marco relative flex min-h-[20rem] flex-col justify-end py-12 lg:min-h-[24rem] lg:py-16">
+      <span class="text-lg">Siguiente servicio</span>
+      <span class="casco text-seccion mt-2">{siguiente.nombre}</span>
+    </span>
+  </a>
+</Base>
+
+<style>
+  .foto :global(img) {
+    animation: acercar 1.8s var(--ease-marea) both;
+  }
+  @keyframes acercar {
+    from {
+      transform: scale(1.1);
+    }
+  }
+  .siguiente::after {
+    content: '';
+    position: absolute;
+    inset: 30% 0 0;
+    background: linear-gradient(to top, rgb(11 16 56 / 0.85), transparent);
+  }
+  .siguiente .marco {
+    z-index: 1;
+  }
+  .siguiente:focus-visible {
+    outline-offset: -6px;
+  }
+</style>

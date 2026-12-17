@@ -1,0 +1,57 @@
+---
+import Legal from '@/layouts/Legal.astro';
+import { empresa } from '@/data/sitio';
+---
+
+<Legal titulo="Términos y condiciones" descripcion="Condiciones de uso del sitio web de JB Oceanic Services OCESE S.A." actualizado="diciembre de 2026">
+  <p>
+    Este sitio pertenece a {empresa.nombre}, con oficina en {empresa.direccion}, {empresa.ciudad}, Ecuador. Al usarlo,
+    usted acepta estas condiciones.
+  </p>
+
+  <h2>Para qué sirve este sitio</h2>
+  <p>
+    El sitio informa sobre nuestros servicios de agenciamiento marítimo y logística, y permite solicitar atención o
+    postular a un empleo. Su contenido es informativo y no reemplaza la asesoría para un caso concreto.
+  </p>
+
+  <h2>Solicitudes y contratación</h2>
+  <p>
+    Enviar un formulario no crea un contrato ni confirma la atención de un buque. Cada servicio se acuerda por escrito,
+    con sus propias condiciones, alcance y tarifas. Si ese acuerdo dice algo distinto de estas condiciones, vale el
+    acuerdo.
+  </p>
+
+  <h2>Uso permitido</h2>
+  <p>Usted se compromete a:</p>
+  <ul>
+    <li>Dar información verdadera en los formularios.</li>
+    <li>No enviar contenido ilícito ni datos de otras personas sin su autorización.</li>
+    <li>No intentar dañar el sitio ni entrar en sus sistemas sin permiso.</li>
+  </ul>
+
+  <h2>Propiedad intelectual</h2>
+  <p>
+    El nombre, el logotipo, los textos y las imágenes propias son de {empresa.nombre} Las marcas y los logotipos de
+    nuestros aliados, y las imágenes de terceros, pertenecen a sus titulares. No se pueden reproducir con fines
+    comerciales sin autorización.
+  </p>
+
+  <h2>Carta ilustrada</h2>
+  <p>La carta náutica animada de la página de inicio es una ilustración. No representa un puerto real y no sirve para navegar.</p>
+
+  <h2>Enlaces y servicios de terceros</h2>
+  <p>El sitio incluye un mapa de Google. No controlamos los servicios de terceros ni respondemos por su contenido.</p>
+
+  <h2>Disponibilidad y cambios</h2>
+  <p>
+    Procuramos que la información sea correcta y que el sitio esté disponible, pero puede haber errores o
+    interrupciones. Podemos actualizar estas condiciones; la versión vigente es la que aparece en esta página.
+  </p>
+
+  <h2>Ley aplicable</h2>
+  <p>Estas condiciones se rigen por las leyes de la República del Ecuador.</p>
+
+  <h2>Contacto</h2>
+  <p>Para cualquier consulta, escriba a <a href={`mailto:${empresa.correo}`}>{empresa.correo}</a>.</p>
+</Legal>

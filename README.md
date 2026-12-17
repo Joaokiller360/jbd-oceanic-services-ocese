@@ -1,18 +1,36 @@
-## 🚀 ¡Bienvenido a este proyecto para mi compañia! 👋
-Aquí encontrarás una muestra de mi trabajo y pasión por los servicios maritimos. Explora y descubra cómo te puedo ayudar rellenando el formulario en la pagina.
+# JB Oceanic Services OCESE S.A.
 
-### Tecnologias Implementadas
+Sitio web de la agencia marítima JB OCESE (Esmeraldas, Ecuador). Hecho con **Astro**, **Tailwind CSS 4** y **GSAP**.
 
-|| **React** || - || **React-dom** || - || **Nextui-org** || - || **TailwindCSS** || - || **Tailwindcss-animated** || - || **Emailjs** || - || **I18next** ||
+## Uso
 
-### **Idiomas Del Sitio Web:** 
-Español, English
+Requiere Node 22.23.4 o superior.
 
-### 🔗 Redes Sociales
-[![portfolio](https://img.shields.io/badge/my_portfolio-000?style=for-the-badge&logo=ko-fi&logoColor=white)](https://my-project-alpha-neon.vercel.app/)
-[![linkedin](https://img.shields.io/badge/linkedin-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/joao-alexander-barres-diaz)
-[![twitter](https://img.shields.io/badge/twitter-1DA1F2?style=for-the-badge&logo=twitter&logoColor=white)](https://twitter.com/J_o_a_o_B)
+```bash
+npm install
+npm run dev      # http://localhost:2020, con recarga en vivo
+npm run build    # sitio estático en dist/
+npm run preview  # revisa lo compilado
+npm run check    # tipos
+```
 
-### Autor
+## Dónde está cada cosa
 
-- [@Joaokiller360](https://www.github.com/Joaokiller360)
+| Qué | Archivo |
+|---|---|
+| Teléfono, correo, servicios y etapas de la escala | `src/data/sitio.ts` |
+| Colores, tipografía y botones | `src/styles/global.css` |
+| Carta náutica animada | `src/components/Escala.astro`, `src/scripts/escala.ts` |
+| Banderas de señales | `src/scripts/banderas.ts` |
+| Formularios (EmailJS) | `src/components/Formulario.astro` |
+
+## Docker
+
+```bash
+docker build -f dockerfile -t jb-ocese .
+docker run -p 2020:2020 jb-ocese
+```
+
+## Autor
+
+[@Joaokiller360](https://www.github.com/Joaokiller360)

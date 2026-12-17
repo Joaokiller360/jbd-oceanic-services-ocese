@@ -1,0 +1,103 @@
+---
+/**
+ * Pantalla de carga: el logo se llena de color como sube la marea.
+ * Sale una sola vez por sesión. Sin JavaScript no aparece, así nunca tapa el sitio.
+ */
+---
+
+<div id="carga" aria-hidden="true">
+  <div class="logo">
+    <img src="/icon/logo.svg" alt="" width="146" height="174" class="fondo" />
+    <img src="/icon/logo.svg" alt="" width="146" height="174" class="marea" />
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const raiz = document.documentElement;
+    const pantalla = document.getElementById('carga');
+    try {
+      if (sessionStorage.getItem('carga-vista')) return pantalla.remove();
+      sessionStorage.setItem('carga-vista', '1');
+    } catch {
+      return pantalla.remove();
+    }
+    raiz.dataset.carga = 'entra';
+
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const espera = (ms) => new Promise((listo) => setTimeout(listo, ms));
+    const cargada = new Promise((listo) => addEventListener('load', listo, { once: true }));
+
+    // Deja terminar la marea y espera a la página, pero nunca más de 4 s
+    Promise.all([espera(quieto ? 700 : 1700), Promise.race([cargada, espera(4000)])])
+      .then(() => {
+        raiz.dataset.carga = 'sale';
+        return espera(quieto ? 0 : 750);
+      })
+      .then(() => {
+        delete raiz.dataset.carga;
+        pantalla.remove();
+      });
+  })();
+</script>
+
+<style>
+  #carga {
+    --l: clamp(8.5rem, 26vmin, 13rem);
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    place-items: center;
+    background: #fff;
+  }
+  :global(html[data-carga]) #carga {
+    display: grid;
+  }
+  :global(html[data-carga]) {
+    overflow: hidden;
+  }
+  /* Los titulares esperan a que se abra la pantalla */
+  :global(html[data-carga='entra'] .linea > span),
+  :global(html[data-carga='entra'] .entra) {
+    animation-play-state: paused;
+  }
+
+  .logo {
+    position: relative;
+    width: var(--l);
+    aspect-ratio: 146 / 174;
+  }
+  .logo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .fondo {
+    opacity: 0.12;
+    filter: grayscale(1);
+  }
+  .marea {
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 260' preserveAspectRatio='none'%3E%3Cpath d='M0 6Q25-4 50 6T100 6V260H0Z'/%3E%3C/svg%3E")
+      0 calc(var(--l) * -0.2) / var(--l) calc(var(--l) * 2.6) repeat-x;
+    animation: marea 1.5s cubic-bezier(0.45, 0.05, 0.3, 1) 0.1s both;
+  }
+  :global(html[data-carga='sale']) #carga {
+    animation: zarpar 0.75s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+
+  @keyframes marea {
+    from {
+      mask-position: calc(var(--l) * -2) calc(var(--l) * 1.2);
+    }
+  }
+  @keyframes zarpar {
+    from {
+      clip-path: inset(0);
+    }
+    to {
+      clip-path: inset(0 0 100%);
+    }
+  }
+</style>

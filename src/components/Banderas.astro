@@ -1,0 +1,20 @@
+---
+interface Props {
+  texto: string;
+  etiqueta: string;
+  letras?: boolean;
+  class?: string;
+}
+const { texto, etiqueta, letras = false, class: clase } = Astro.props;
+---
+
+<canvas
+  data-banderas={texto}
+  data-letras={letras || undefined}
+  role="img"
+  aria-label={etiqueta}
+  class:list={['block w-full', clase]}></canvas>
+
+<script>
+  import '@/scripts/banderas';
+</script>

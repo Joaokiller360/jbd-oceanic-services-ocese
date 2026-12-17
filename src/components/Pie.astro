@@ -1,0 +1,46 @@
+---
+import { menu, legales, empresa } from '@/data/sitio';
+---
+
+<footer class="sobre-oscuro bg-noche text-white">
+  <div class="marco grid gap-12 py-16 md:grid-cols-12 md:py-20">
+    <div class="flex items-center gap-6 md:col-span-5 md:items-start">
+      <img src="/icon/logo-blanco.svg" alt="" width="101" height="120" class="h-28 w-auto md:h-36" />
+      <p class="max-w-[16rem] text-lg leading-snug md:pt-3">Agenciamiento marítimo y servicios logísticos en Ecuador</p>
+    </div>
+    <nav aria-label="Pie de página" class="md:col-span-3">
+      <ul>
+        {
+          [...menu, { href: '/contacto', texto: 'Contacto' }].map(({ href, texto }) => (
+            <li>
+              <a href={href} class="inline-block py-1.5 underline-offset-4 hover:underline">
+                {texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <address class="not-italic md:col-span-4">
+      <p class="py-1.5">{empresa.direccion}<br />{empresa.ciudad}, Ecuador</p>
+      <p><a href={empresa.telefonoHref} class="inline-block py-1.5 underline-offset-4 hover:underline">{empresa.telefono}</a></p>
+      <p>
+        <a href={`mailto:${empresa.correo}`} class="inline-block py-1.5 underline-offset-4 hover:underline">{empresa.correo}</a>
+      </p>
+    </address>
+  </div>
+  <div class="marco flex flex-col gap-x-10 gap-y-4 border-t border-white/20 py-6 text-sm text-white/80 lg:flex-row lg:items-center lg:justify-between">
+    <ul class="flex flex-col gap-x-7 sm:flex-row sm:flex-wrap lg:order-2">
+      {
+        legales.map(({ href, texto }) => (
+          <li>
+            <a href={href} class="inline-block py-2 text-white underline-offset-4 hover:underline">
+              {texto}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p>{`© ${new Date().getFullYear()} ${empresa.nombre}`} Todos los derechos reservados.</p>
+  </div>
+</footer>

@@ -1,0 +1,54 @@
+---
+import Base from './Base.astro';
+interface Props {
+  titulo: string;
+  descripcion: string;
+  actualizado: string;
+}
+const { titulo, descripcion, actualizado } = Astro.props;
+---
+
+<Base titulo={`${titulo} | JB Oceanic Services OCESE`} descripcion={descripcion}>
+  <article class="marco grid gap-x-12 gap-y-10 py-14 lg:grid-cols-12 lg:py-20">
+    <header class="lg:col-span-4">
+      <h1 class="casco text-seccion text-marino lg:sticky lg:top-28">
+        <span class="linea"><span>{titulo}</span></span>
+        <span class="entra mt-4 block font-sans text-base font-normal tracking-normal text-gris [font-stretch:100%]">Actualizado en {actualizado}</span>
+      </h1>
+    </header>
+    <div class="texto max-w-[46rem] text-lg lg:col-span-8"><slot /></div>
+  </article>
+</Base>
+
+<style>
+  .texto :global(h2) {
+    margin: 2.75rem 0 0.75rem;
+    font-size: clamp(1.3rem, 1.9vw, 1.7rem);
+    font-stretch: 116%;
+    font-weight: 640;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--color-marino);
+  }
+  .texto :global(p + p),
+  .texto :global(ul + p),
+  .texto :global(ul) {
+    margin-top: 1rem;
+  }
+  .texto :global(ul) {
+    padding-left: 1.25rem;
+    list-style: disc;
+  }
+  .texto :global(li) {
+    margin-top: 0.4rem;
+  }
+  .texto :global(li::marker) {
+    color: var(--color-rojo);
+  }
+  .texto :global(a) {
+    color: var(--color-marino);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    overflow-wrap: anywhere;
+  }
+</style>

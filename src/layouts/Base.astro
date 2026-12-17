@@ -1,0 +1,44 @@
+---
+import '@/styles/global.css';
+import Analytics from '@vercel/analytics/astro';
+import Cabecera from '@/components/Cabecera.astro';
+import Carga from '@/components/Carga.astro';
+import Pie from '@/components/Pie.astro';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  /** La portada lleva la cabecera transparente sobre el video */
+  portada?: boolean;
+}
+const { titulo, descripcion, portada = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-EC">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="theme-color" content={portada ? '#f8e4de' : '#ffffff'} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <link rel="icon" type="image/svg+xml" href="/icon/favicon.svg" />
+    {import.meta.env.PROD && <Analytics />}
+  </head>
+  <body>
+    <Carga />
+    <a
+      href="#contenido"
+      class="boton-rojo fixed top-3 left-3 z-[60] -translate-y-24 focus:translate-y-0">Saltar al contenido</a
+    >
+    <Cabecera portada={portada} />
+    <main id="contenido" class:list={[!portada && 'pt-20']}>
+      <slot />
+    </main>
+    <Pie />
+  </body>
+</html>

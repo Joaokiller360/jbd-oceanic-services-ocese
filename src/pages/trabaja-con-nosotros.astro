@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import Formulario from '@/components/Formulario.astro';
+import protector from '@/assets/fotos/protector.jpg';
+---
+
+<Base
+  titulo="Trabaja con nosotros | JB Oceanic Services OCESE"
+  descripcion="Buscamos profesionales capacitados para el agenciamiento marítimo y la logística portuaria en Ecuador."
+>
+  <section class="grid lg:min-h-[calc(100svh-5rem)] lg:grid-cols-2">
+    <div class="relative h-72 overflow-hidden lg:h-auto">
+      <Image src={protector} alt="Tripulante con overol naranja y casco blanco en la cubierta de un buque" widths={[800, 1250]} sizes="(min-width: 64rem) 50vw, 100vw" loading="eager" class="absolute inset-0 h-full w-full object-cover" style="object-position:76% 50%" />
+    </div>
+    <div class="px-5 py-14 lg:py-20 lg:pr-[max(4rem,calc((100vw-84rem)/2))] lg:pl-16">
+      <h1 class="casco text-seccion text-marino">
+        <span class="linea"><span>Súmate a</span></span>
+        <span class="linea"><span style="--i:1">nuestro equipo</span></span>
+      </h1>
+      <p class="entra mt-5 mb-10 max-w-[36rem] text-lg" style="--i:2">
+        Buscamos profesionales capacitados y con ganas de crecer en el sector marítimo. Cuéntanos quién eres.
+      </p>
+      <Formulario
+        boton="Enviar postulación"
+        mensaje="Tu experiencia"
+        ayuda="Incluye tu profesión y, si tienes, un enlace a tu hoja de vida."
+      />
+    </div>
+  </section>
+</Base>

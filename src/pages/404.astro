@@ -1,0 +1,18 @@
+---
+import Base from '@/layouts/Base.astro';
+import Banderas from '@/components/Banderas.astro';
+---
+
+<Base titulo="Página no encontrada | JB Oceanic Services OCESE" descripcion="La página que busca no existe o cambió de dirección.">
+  <section class="sobre-oscuro flex min-h-[calc(100svh-5rem)] flex-col justify-center bg-noche pb-16 text-white">
+    <Banderas texto="404" etiqueta="Gallardetes numéricos de señales que forman 404" class="h-56 lg:h-80" />
+    <div class="marco mt-8">
+      <h1 class="casco text-seccion">Esta página no está en la carta</h1>
+      <p class="mt-4 text-lg">La dirección no existe o cambió.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/" class="boton-blanco">Volver al inicio</a>
+        <a href="/contacto" class="boton text-white shadow-[inset_0_0_0_1.5px_currentColor] hover:bg-white hover:text-marino">Escribirnos</a>
+      </div>
+    </div>
+  </section>
+</Base>
